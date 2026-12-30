@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+name="Sync WebDAV"
+description="Sync WebDAV server"
+
+supervisor="supervise-daemon"
+respawn_delay=5
+respawn_max=0
+
+depend() {
+    need net
+}

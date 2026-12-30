@@ -1,0 +1,4 @@
+command="/home/{YOURUSERNAME}/.sync-webdav/bin/sync-webdav"
+command_args="--allow-from none"
+command_user="{YOURUSERNAME}"
+directory="/home/{YOURUSERNAME}"
