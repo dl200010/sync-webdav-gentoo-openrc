@@ -1,4 +1,15 @@
-command="/home/{YOURUSERNAME}/.sync-webdav/bin/sync-webdav"
+# Change {YOURUSERNAME} to the user that Sync-WebDAV will run as.
+username="{YOURUSERNAME}"
+
+# Adjust these settings to match your Sync-WebDAV setup. These are the defaults from Sync.com.
+directory="/home/${username}"
+command="${directory}/.sync-webdav/bin/sync-webdav"
 command_args="--allow-from none"
-command_user="{YOURUSERNAME}"
-directory="/home/{YOURUSERNAME}"
+command_user="${username}"
+respawn_delay=5
+respawn_max=3
+respawn_period=60
+
+# Optional: set this to a mount point to verify it is mounted before starting.
+# Leave unset or blank to skip the check.
+# mount_point="/path/to/expected/mount"

@@ -4,9 +4,14 @@ name="Sync WebDAV"
 description="Sync WebDAV server"
 
 supervisor="supervise-daemon"
-respawn_delay=5
-respawn_max=0
 
 depend() {
     need net
+}
+
+start_pre() {
+    if [ -n "${mount_point}" ] && ! mountpoint -q -- "${mount_point}"; then
+        eerror "${mount_point} is not a mounted filesystem"
+        return 1
+    fi
 }
